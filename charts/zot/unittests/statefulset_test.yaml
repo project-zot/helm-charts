@@ -386,6 +386,7 @@ tests:
 
   - it: should omit runtimeClassName when empty
     set:
+      persistence: true
       runtimeClassName: ""
     asserts:
       - notExists:
@@ -393,6 +394,7 @@ tests:
 
   - it: should render runtimeClassName as string when boolean
     set:
+      persistence: true
       runtimeClassName: true
     asserts:
       - equal:
@@ -401,6 +403,7 @@ tests:
 
   - it: should render runtimeClassName as string when specified
     set:
+      persistence: true
       runtimeClassName: "kata-clh"
     asserts:
       - equal:
