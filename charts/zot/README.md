@@ -1,6 +1,6 @@
 # zot
 
-![Version: 0.1.135](https://img.shields.io/badge/Version-0.1.135-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v2.1.23](https://img.shields.io/badge/AppVersion-v2.1.23-informational?style=flat-square)
+![Version: 0.1.136](https://img.shields.io/badge/Version-0.1.136-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v2.1.23](https://img.shields.io/badge/AppVersion-v2.1.23-informational?style=flat-square)
 
 A zot registry helm chart for Kubernetes
 
@@ -88,6 +88,7 @@ A zot registry helm chart for Kubernetes
 | pvc.storageClassName | string | `nil` |  |
 | replicaCount | int | `1` |  |
 | resources | object | `{}` | CPU/memory resource requests and limits for the zot container. |
+| runtimeClassName | string | `""` |  |
 | secretFiles.htpasswd | string | `"admin:$2y$05$vmiurPmJvHylk78HHFWuruFFVePlit9rZWGA/FbZfTEmNRneGJtha\nuser:$2y$05$L86zqQDfH5y445dcMlwu6uHv.oXFgT6AiJCwpv3ehr7idc0rI3S2G"` |  |
 | securityContext | object | `{}` | Security context for the zot container. |
 | service.annotations | object | `{}` |  |
