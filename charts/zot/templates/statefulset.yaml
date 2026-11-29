@@ -75,7 +75,7 @@ spec:
       priorityClassName: {{ . }}
       {{- end }}
       {{- with .Values.runtimeClassName }}
-      runtimeClassName: {{ . }}
+      runtimeClassName: {{ . | quote }}
       {{- end }}
       {{- with .Values.initContainers }}
       initContainers:
