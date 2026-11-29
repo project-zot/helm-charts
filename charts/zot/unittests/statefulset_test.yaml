@@ -383,3 +383,29 @@ tests:
       - equal:
           path: spec.template.spec.containers[0].resources.limits.memory
           value: 1Gi
+
+  - it: should omit runtimeClassName when empty
+    set:
+      persistence: true
+      runtimeClassName: ""
+    asserts:
+      - notExists:
+          path: spec.template.spec.runtimeClassName
+
+  - it: should render runtimeClassName as string when boolean
+    set:
+      persistence: true
+      runtimeClassName: true
+    asserts:
+      - equal:
+          path: spec.template.spec.runtimeClassName
+          value: "true"
+
+  - it: should render runtimeClassName as string when specified
+    set:
+      persistence: true
+      runtimeClassName: "kata-clh"
+    asserts:
+      - equal:
+          path: spec.template.spec.runtimeClassName
+          value: "kata-clh"
