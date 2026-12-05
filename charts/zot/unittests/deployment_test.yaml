@@ -239,6 +239,29 @@ tests:
           path: spec.template.spec.containers[0].resources.limits.memory
           value: 1Gi
 
+  - it: should omit priorityClassName when empty
+    set:
+      priorityClassName: ""
+    asserts:
+      - notExists:
+          path: spec.template.spec.priorityClassName
+
+  - it: should render priorityClassName as string when boolean
+    set:
+      priorityClassName: true
+    asserts:
+      - equal:
+          path: spec.template.spec.priorityClassName
+          value: "true"
+
+  - it: should render priorityClassName as string when specified
+    set:
+      priorityClassName: "system-cluster-critical"
+    asserts:
+      - equal:
+          path: spec.template.spec.priorityClassName
+          value: "system-cluster-critical"
+
   - it: should omit runtimeClassName when empty
     set:
       runtimeClassName: ""
