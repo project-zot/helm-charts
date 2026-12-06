@@ -60,3 +60,15 @@ Create the name of the service account to use
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
 {{- end }}
+
+{{/*
+Checksum of the data a config template renders, for the pod template's
+checksum annotations. Only the object's data is hashed, not its metadata: the
+labels carry the chart and app version, and a chart release that leaves the
+configuration unchanged must not restart the pods.
+Usage: include "zot.dataChecksum" (dict "template" "/configmap.yaml" "context" $)
+*/}}
+{{- define "zot.dataChecksum" -}}
+{{- $object := include (print .context.Template.BasePath .template) .context | fromYaml -}}
+{{- get $object "data" | toJson | sha256sum -}}
+{{- end }}
