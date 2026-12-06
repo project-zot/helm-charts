@@ -2,6 +2,16 @@ apiVersion: v1
 entries:
   zot:
   - apiVersion: v2
+    appVersion: v2.1.24
+    created: "2026-12-06T17:52:49.382068746Z"
+    description: A zot registry helm chart for Kubernetes
+    digest: a4969b350ae545781475c7fea92c03aa65692055e25e3d5a45f3768660144708
+    name: zot
+    type: application
+    urls:
+    - https://github.com/project-zot/helm-charts/releases/download/zot-0.1.138/zot-0.1.138.tgz
+    version: 0.1.138
+  - apiVersion: v2
     appVersion: v2.1.23
     created: "2026-12-05T13:43:34.170760284Z"
     description: A zot registry helm chart for Kubernetes
@@ -1321,4 +1331,4 @@ entries:
     urls:
     - https://github.com/project-zot/helm-charts/releases/download/zot-0.1.0/zot-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-05T13:43:34.171214399Z"
+generated: "2026-12-06T17:52:49.382414356Z"
