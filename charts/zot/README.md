@@ -1,6 +1,6 @@
 # zot
 
-![Version: 0.1.138](https://img.shields.io/badge/Version-0.1.138-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v2.1.24](https://img.shields.io/badge/AppVersion-v2.1.24-informational?style=flat-square)
+![Version: 0.1.139](https://img.shields.io/badge/Version-0.1.139-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v2.1.24](https://img.shields.io/badge/AppVersion-v2.1.24-informational?style=flat-square)
 
 A zot registry helm chart for Kubernetes
 
