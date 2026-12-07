@@ -1,0 +1,106 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: checksum annotations hash only the configuration data
+
+# Can't use global templates in this test suite as it will break the checksum calculation
+# causing false negative test outcome.
+# templates:
+#   - statefulset.yaml
+#   - deployment.yaml
+
+# The expected values are the sha256 of the JSON of each object's data alone:
+#   config:      {"config.json":"<base64 of {"storage":{"rootDirectory":"/tmp/zot"}}>"}
+#   configFiles: {"other.json":"{}"}
+#   secretFiles: {"htpasswd":"<base64 of user:x>"}
+# The labels carry the chart and app version, so a hash over the whole
+# object restarted the pods on every chart release.
+set:
+  persistence: true
+  mountConfig: true
+  configFiles:
+    config.json: null
+    other.json: "{}"
+  config:
+    storage:
+      rootDirectory: /tmp/zot
+  mountSecret: true
+  secretFiles:
+    htpasswd: "user:x"
+
+tests:
+  - it: statefulset checksums do not depend on the chart version (1.0.0)
+    template: statefulset.yaml
+    chart:
+      version: 1.0.0
+      appVersion: v1.0.0
+    asserts:
+      - equal:
+          path: metadata.labels["helm.sh/chart"]
+          value: zot-1.0.0
+      - equal:
+          path: spec.template.metadata.annotations.checksum/config
+          value: 177bc0600547d91025fb78703fb4fff01defaf30a1234491eaf2d39c4070f60a
+      - equal:
+          path: spec.template.metadata.annotations.checksum/configFiles
+          value: 696b63b4f2f64d75a73229cc2bd9d1d1d6e06bbfbbeb3d7e33638ae75c92cc44
+      - equal:
+          path: spec.template.metadata.annotations.checksum/secretFiles
+          value: b4d7aaea8683d77f9b94d98d83dc954b52806c4ef043193c53fd67cc3bf9debb
+  - it: statefulset checksums do not depend on the chart version (2.0.0)
+    template: statefulset.yaml
+    chart:
+      version: 2.0.0
+      appVersion: v2.0.0
+    asserts:
+      - equal:
+          path: metadata.labels["helm.sh/chart"]
+          value: zot-2.0.0
+      - equal:
+          path: spec.template.metadata.annotations.checksum/config
+          value: 177bc0600547d91025fb78703fb4fff01defaf30a1234491eaf2d39c4070f60a
+      - equal:
+          path: spec.template.metadata.annotations.checksum/configFiles
+          value: 696b63b4f2f64d75a73229cc2bd9d1d1d6e06bbfbbeb3d7e33638ae75c92cc44
+      - equal:
+          path: spec.template.metadata.annotations.checksum/secretFiles
+          value: b4d7aaea8683d77f9b94d98d83dc954b52806c4ef043193c53fd67cc3bf9debb
+  - it: deployment checksums do not depend on the chart version
+    template: deployment.yaml
+    set:
+      persistence: false
+    chart:
+      version: 2.0.0
+      appVersion: v2.0.0
+    asserts:
+      - equal:
+          path: metadata.labels["helm.sh/chart"]
+          value: zot-2.0.0
+      - equal:
+          path: spec.template.metadata.annotations.checksum/config
+          value: 177bc0600547d91025fb78703fb4fff01defaf30a1234491eaf2d39c4070f60a
+      - equal:
+          path: spec.template.metadata.annotations.checksum/configFiles
+          value: 696b63b4f2f64d75a73229cc2bd9d1d1d6e06bbfbbeb3d7e33638ae75c92cc44
+      - equal:
+          path: spec.template.metadata.annotations.checksum/secretFiles
+          value: b4d7aaea8683d77f9b94d98d83dc954b52806c4ef043193c53fd67cc3bf9debb
+  - it: checksums change when the configuration data changes
+    template: statefulset.yaml
+    set:
+      configFiles:
+        other.json: '{"changed":true}'
+      config:
+        storage:
+          rootDirectory: /tmp/changed
+      secretFiles:
+        htpasswd: "user:changed"
+    asserts:
+      - notEqual:
+          path: spec.template.metadata.annotations.checksum/config
+          value: 177bc0600547d91025fb78703fb4fff01defaf30a1234491eaf2d39c4070f60a
+      - notEqual:
+          path: spec.template.metadata.annotations.checksum/configFiles
+          value: 696b63b4f2f64d75a73229cc2bd9d1d1d6e06bbfbbeb3d7e33638ae75c92cc44
+      - notEqual:
+          path: spec.template.metadata.annotations.checksum/secretFiles
+          value: b4d7aaea8683d77f9b94d98d83dc954b52806c4ef043193c53fd67cc3bf9debb

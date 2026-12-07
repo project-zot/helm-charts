@@ -26,13 +26,13 @@ spec:
         {{- toYaml . | nindent 8 }}
         {{- end }}
         {{- if .Values.config }}
-        checksum/config: {{ include (print $.Template.BasePath "/config.yaml") . | sha256sum }}
+        checksum/config: {{ include "zot.dataChecksum" (dict "template" "/config.yaml" "context" $) }}
         {{- end }}
         {{- if and .Values.mountConfig .Values.configFiles }}
-        checksum/configFiles: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        checksum/configFiles: {{ include "zot.dataChecksum" (dict "template" "/configmap.yaml" "context" $) }}
         {{- end }}
         {{- if and .Values.mountSecret .Values.secretFiles }}
-        checksum/secretFiles: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
+        checksum/secretFiles: {{ include "zot.dataChecksum" (dict "template" "/secret.yaml" "context" $) }}
         {{- end }}
         {{- if .Values.forceRoll }}
         rollme: {{ randAlphaNum 5 | quote }}
