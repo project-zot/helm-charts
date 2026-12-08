@@ -3,9 +3,11 @@ on:
   push:
     branches:
       - main
+      - 'support/**'
   pull_request:
     branches:
       - main
+      - 'support/**'
 
 permissions:
   contents: read
@@ -102,7 +104,7 @@ jobs:
   release:
     needs: ci
     # Auto-bump commits (via GitHub App API) include [skip release] so the follow-up push still runs CI but skips chart-releaser/GHCR.
-    if: ${{ github.event_name == 'push' && github.ref_name == 'main' && !contains(github.event.head_commit.message, '[skip release]') }}
+    if: ${{ github.event_name == 'push' && (github.ref_name == 'main' || startsWith(github.ref_name, 'support/')) && !contains(github.event.head_commit.message, '[skip release]') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -244,6 +246,8 @@ jobs:
         with:
           charts_dir: charts
           skip_existing: true
+          # Support releases must not move the repository Latest badge or /releases/latest.
+          mark_as_latest: ${{ github.ref_name == 'main' }}
         env:
           CR_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
           CR_KEY: "${{ secrets.GPG_KEY_NAME }}"
