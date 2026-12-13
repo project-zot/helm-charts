@@ -99,15 +99,33 @@ spec:
           {{- toYaml . | nindent 12 }}
           {{- end }}
           livenessProbe:
-            initialDelaySeconds: 5
+            initialDelaySeconds: {{ .Values.livenessProbe.initialDelaySeconds }}
+            {{- with .Values.livenessProbe.periodSeconds }}
+            periodSeconds: {{ . }}
+            {{- end }}
+            {{- with .Values.livenessProbe.timeoutSeconds }}
+            timeoutSeconds: {{ . }}
+            {{- end }}
+            {{- with .Values.livenessProbe.failureThreshold }}
+            failureThreshold: {{ . }}
+            {{- end }}
             httpGet:
-              path: /livez
+              path: {{ .Values.livenessProbe.path | quote }}
               port: {{ .Values.httpGet.port }}
               scheme: {{ .Values.httpGet.scheme }}
           readinessProbe:
-            initialDelaySeconds: 5
+            initialDelaySeconds: {{ .Values.readinessProbe.initialDelaySeconds }}
+            {{- with .Values.readinessProbe.periodSeconds }}
+            periodSeconds: {{ . }}
+            {{- end }}
+            {{- with .Values.readinessProbe.timeoutSeconds }}
+            timeoutSeconds: {{ . }}
+            {{- end }}
+            {{- with .Values.readinessProbe.failureThreshold }}
+            failureThreshold: {{ . }}
+            {{- end }}
             httpGet:
-              path: /readyz
+              path: {{ .Values.readinessProbe.path | quote }}
               port: {{ .Values.httpGet.port }}
               scheme: {{ .Values.httpGet.scheme }}
           startupProbe:

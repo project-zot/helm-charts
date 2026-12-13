@@ -171,6 +171,18 @@ startupProbe:
   initialDelaySeconds: 5
   periodSeconds: 10
   failureThreshold: 3
+# The liveness and readiness probes. Set path and initialDelaySeconds, and
+# periodSeconds, timeoutSeconds and failureThreshold if needed; a timing left
+# out keeps Kubernetes' default. /livez and /readyz answer without reading
+# storage, so they stay healthy if the storage backend stops answering. A path
+# that reads storage, such as /v2/_catalog?n=1, catches that too; the probes
+# send no credentials, so such a path needs anonymous read access.
+livenessProbe:
+  path: /livez
+  initialDelaySeconds: 5
+readinessProbe:
+  path: /readyz
+  initialDelaySeconds: 5
 # If mountConfig is true the configMap named $CHART_RELEASE-config is mounted
 # on the pod's '/etc/zot' directory
 mountConfig: false
