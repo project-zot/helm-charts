@@ -1,6 +1,6 @@
 # zot
 
-![Version: 0.2.0](https://img.shields.io/badge/Version-0.2.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v2.1.24](https://img.shields.io/badge/AppVersion-v2.1.24-informational?style=flat-square)
+![Version: 0.2.1](https://img.shields.io/badge/Version-0.2.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v2.1.24](https://img.shields.io/badge/AppVersion-v2.1.24-informational?style=flat-square)
 
 A zot registry helm chart for Kubernetes
 
@@ -57,6 +57,8 @@ A zot registry helm chart for Kubernetes
 | listenerset.parentRef.kind | string | `"Gateway"` | Kind of the parent resource. |
 | listenerset.parentRef.name | string | `""` | Name of the parent Gateway. Required when ListenerSet is enabled. |
 | listenerset.parentRef.namespace | string | `""` | Namespace of the parent Gateway. Defaults to the same namespace if not set. |
+| livenessProbe.initialDelaySeconds | int | `5` |  |
+| livenessProbe.path | string | `"/livez"` |  |
 | metrics.enabled | bool | `false` |  |
 | metrics.serviceMonitor.basicAuth.passwordKey | string | `"password"` |  |
 | metrics.serviceMonitor.basicAuth.secretName | string | `"basic-auth"` |  |
@@ -86,6 +88,8 @@ A zot registry helm chart for Kubernetes
 | pvc.name | string | `nil` |  |
 | pvc.storage | string | `"8Gi"` |  |
 | pvc.storageClassName | string | `nil` |  |
+| readinessProbe.initialDelaySeconds | int | `5` |  |
+| readinessProbe.path | string | `"/readyz"` |  |
 | replicaCount | int | `1` |  |
 | resources | object | `{}` | CPU/memory resource requests and limits for the zot container. |
 | runtimeClassName | string | `""` |  |
