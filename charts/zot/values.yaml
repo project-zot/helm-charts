@@ -171,6 +171,26 @@ startupProbe:
   initialDelaySeconds: 5
   periodSeconds: 10
   failureThreshold: 3
+# The liveness and readiness probes. Set path and initialDelaySeconds, and
+# periodSeconds, timeoutSeconds and failureThreshold if needed; a timing left
+# out keeps Kubernetes' default (periodSeconds 10, timeoutSeconds 1,
+# failureThreshold 3). /livez and /readyz answer without reading storage, so
+# they stay healthy if the storage backend stops answering. A path that reads
+# storage catches that too. For example, /v2/_catalog?n=1 (kubelet keeps the
+# query) waits behind the image store's lock:
+# - With the default timings, a catalog that takes longer than 1s fails the
+#   probe, and three liveness failures in a row restart the container. Set
+#   timeoutSeconds and failureThreshold to allow for a slow catalog.
+# - A readiness failure only takes the pod out of the Service. The stuck
+#   process keeps the lock until a liveness failure restarts it.
+# - The probes send no credentials, not even authHeader, so the path needs
+#   anonymous read access. A 401 fails the probe too.
+livenessProbe:
+  path: /livez
+  initialDelaySeconds: 5
+readinessProbe:
+  path: /readyz
+  initialDelaySeconds: 5
 # If mountConfig is true the configMap named $CHART_RELEASE-config is mounted
 # on the pod's '/etc/zot' directory
 mountConfig: false
@@ -245,8 +265,9 @@ secretFiles:
     user:$2y$05$L86zqQDfH5y445dcMlwu6uHv.oXFgT6AiJCwpv3ehr7idc0rI3S2G
 # Authentication string for the `helm test` hooks, which query `/v2/_catalog`
 # and need it when `htpasswd` authentication is enabled, but the anonymous
-# access policy is not. The liveness, readiness and startup probes use the
-# unauthenticated `/livez`, `/readyz` and `/startupz` endpoints and do not send it.
+# access policy is not. The liveness, readiness and startup probes do not send
+# it: by default they use the unauthenticated `/livez`, `/readyz` and `/startupz`
+# endpoints, and a path set in livenessProbe or readinessProbe does not get it either.
 # It contains a `user:password` string encoded in base64. The example value is
 # from running `echo -n "foo:var" | base64`
 # authHeader: "Zm9vOmJhcg=="

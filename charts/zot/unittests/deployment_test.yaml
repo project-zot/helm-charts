@@ -201,6 +201,118 @@ tests:
       - notExists:
           path: spec.template.spec.containers[0].startupProbe.httpGet.httpHeaders
 
+  - it: should keep the default liveness and readiness probes
+    set:
+      persistence: false
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe
+          value:
+            initialDelaySeconds: 5
+            httpGet:
+              path: /livez
+              port: 5000
+              scheme: HTTP
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe
+          value:
+            initialDelaySeconds: 5
+            httpGet:
+              path: /readyz
+              port: 5000
+              scheme: HTTP
+
+  - it: should render configured liveness and readiness probes
+    set:
+      persistence: false
+      livenessProbe:
+        path: /v2/_catalog?n=1
+        initialDelaySeconds: 10
+        periodSeconds: 30
+        timeoutSeconds: 10
+        failureThreshold: 6
+      readinessProbe:
+        path: /v2/_catalog?n=1
+        initialDelaySeconds: 2
+        periodSeconds: 10
+        timeoutSeconds: 5
+        failureThreshold: 3
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe
+          value:
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 6
+            httpGet:
+              path: /v2/_catalog?n=1
+              port: 5000
+              scheme: HTTP
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe
+          value:
+            initialDelaySeconds: 2
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+            httpGet:
+              path: /v2/_catalog?n=1
+              port: 5000
+              scheme: HTTP
+
+  - it: should keep the current probes when the probe values are missing, as after an upgrade with --reuse-values
+    set:
+      persistence: false
+      livenessProbe: null
+      readinessProbe: null
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe
+          value:
+            initialDelaySeconds: 5
+            httpGet:
+              path: /livez
+              port: 5000
+              scheme: HTTP
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe
+          value:
+            initialDelaySeconds: 5
+            httpGet:
+              path: /readyz
+              port: 5000
+              scheme: HTTP
+
+  - it: should keep the default path when it is left out, and an initialDelaySeconds of 0
+    set:
+      persistence: false
+      livenessProbe:
+        path: null
+        initialDelaySeconds: 0
+        timeoutSeconds: 10
+      readinessProbe:
+        path: null
+        initialDelaySeconds: 0
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe
+          value:
+            initialDelaySeconds: 0
+            timeoutSeconds: 10
+            httpGet:
+              path: /livez
+              port: 5000
+              scheme: HTTP
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe
+          value:
+            initialDelaySeconds: 0
+            httpGet:
+              path: /readyz
+              port: 5000
+              scheme: HTTP
+
   - it: should omit securityContext and resources when they are empty
     set:
       persistence: false
