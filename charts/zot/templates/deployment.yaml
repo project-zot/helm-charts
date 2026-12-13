@@ -99,33 +99,35 @@ spec:
           {{- toYaml . | nindent 12 }}
           {{- end }}
           livenessProbe:
-            initialDelaySeconds: {{ .Values.livenessProbe.initialDelaySeconds }}
-            {{- with .Values.livenessProbe.periodSeconds }}
+            {{- $liveness := .Values.livenessProbe | default dict }}
+            initialDelaySeconds: {{ dig "initialDelaySeconds" 5 $liveness }}
+            {{- with $liveness.periodSeconds }}
             periodSeconds: {{ . }}
             {{- end }}
-            {{- with .Values.livenessProbe.timeoutSeconds }}
+            {{- with $liveness.timeoutSeconds }}
             timeoutSeconds: {{ . }}
             {{- end }}
-            {{- with .Values.livenessProbe.failureThreshold }}
+            {{- with $liveness.failureThreshold }}
             failureThreshold: {{ . }}
             {{- end }}
             httpGet:
-              path: {{ .Values.livenessProbe.path | quote }}
+              path: {{ dig "path" "/livez" $liveness | quote }}
               port: {{ .Values.httpGet.port }}
               scheme: {{ .Values.httpGet.scheme }}
           readinessProbe:
-            initialDelaySeconds: {{ .Values.readinessProbe.initialDelaySeconds }}
-            {{- with .Values.readinessProbe.periodSeconds }}
+            {{- $readiness := .Values.readinessProbe | default dict }}
+            initialDelaySeconds: {{ dig "initialDelaySeconds" 5 $readiness }}
+            {{- with $readiness.periodSeconds }}
             periodSeconds: {{ . }}
             {{- end }}
-            {{- with .Values.readinessProbe.timeoutSeconds }}
+            {{- with $readiness.timeoutSeconds }}
             timeoutSeconds: {{ . }}
             {{- end }}
-            {{- with .Values.readinessProbe.failureThreshold }}
+            {{- with $readiness.failureThreshold }}
             failureThreshold: {{ . }}
             {{- end }}
             httpGet:
-              path: {{ .Values.readinessProbe.path | quote }}
+              path: {{ dig "path" "/readyz" $readiness | quote }}
               port: {{ .Values.httpGet.port }}
               scheme: {{ .Values.httpGet.scheme }}
           startupProbe:
