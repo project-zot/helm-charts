@@ -6,6 +6,7 @@ metadata:
   namespace: {{ .Values.namespace | default .Release.Namespace }}
   labels:
     {{- include "zot.labels" . | nindent 4 }}
+    app.kubernetes.io/component: headless
 {{- with .Values.serviceHeadless.annotations }}
   annotations:
 {{ toYaml . | indent 4 }}

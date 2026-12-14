@@ -1,0 +1,10 @@
+suite: test service
+templates:
+  - service.yaml
+release:
+  name: my-release
+tests:
+  - it: should not have the label the servicemonitor excludes
+    asserts:
+      - notExists:
+          path: metadata.labels["app.kubernetes.io/component"]
