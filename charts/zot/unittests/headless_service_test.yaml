@@ -1,0 +1,22 @@
+suite: test headless service
+templates:
+  - headless-service.yaml
+release:
+  name: my-release
+tests:
+  - it: should not render by default
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: should have the label the servicemonitor excludes
+    set:
+      persistence: true
+      serviceHeadless.enabled: true
+    asserts:
+      - equal:
+          path: metadata.labels["app.kubernetes.io/component"]
+          value: headless
+      - equal:
+          path: spec.clusterIP
+          value: None

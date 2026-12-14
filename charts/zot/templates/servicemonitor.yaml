@@ -16,6 +16,11 @@ spec:
   selector:
     matchLabels:
       {{- include "zot.selectorLabels" . | nindent 6 }}
+    matchExpressions:
+      - key: app.kubernetes.io/component
+        operator: NotIn
+        values:
+          - headless
   endpoints:
     - port: zot
       {{- if .Values.metrics.serviceMonitor.interval }}

@@ -31,3 +31,16 @@ tests:
           path: spec.namespaceSelector.matchNames
           value:
             - zot-ns
+
+  - it: should not select the headless service
+    set:
+      metrics.enabled: true
+      metrics.serviceMonitor.enabled: true
+    asserts:
+      - equal:
+          path: spec.selector.matchExpressions
+          value:
+            - key: app.kubernetes.io/component
+              operator: NotIn
+              values:
+                - headless
