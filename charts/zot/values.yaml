@@ -36,6 +36,13 @@ namespace: ""
 serviceAccount:
   # Specifies whether a service account should be created
   create: true
+  # -- automountServiceAccountToken of the created service account. zot does
+  # not use this token to call the Kubernetes API. Keep true if a container
+  # reads a file under /var/run/secrets/kubernetes.io/serviceaccount, such as the
+  # token as a sync assertionFile or ca.crt as an http.auth.bearer.oidc
+  # certificateAuthorityFile. A change applies to new pods only. A projected
+  # token from extraVolumes is not affected.
+  automount: true
   # Annotations to add to the service account
   annotations: {}
   # The name of the service account to use.
