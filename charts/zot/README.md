@@ -1,6 +1,6 @@
 # zot
 
-![Version: 0.2.2](https://img.shields.io/badge/Version-0.2.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v2.1.24](https://img.shields.io/badge/AppVersion-v2.1.24-informational?style=flat-square)
+![Version: 0.2.3](https://img.shields.io/badge/Version-0.2.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v2.1.24](https://img.shields.io/badge/AppVersion-v2.1.24-informational?style=flat-square)
 
 A zot registry helm chart for Kubernetes
 
@@ -104,6 +104,7 @@ A zot registry helm chart for Kubernetes
 | service.trafficDistribution | string | `""` |  |
 | service.type | string | `"NodePort"` |  |
 | serviceAccount.annotations | object | `{}` |  |
+| serviceAccount.automount | bool | `true` | automountServiceAccountToken of the created service account. zot does not use this token to call the Kubernetes API. Keep true if a container reads a file under /var/run/secrets/kubernetes.io/serviceaccount, such as the token as a sync assertionFile or ca.crt as an http.auth.bearer.oidc certificateAuthorityFile. A change applies to new pods only. A projected token from extraVolumes is not affected. |
 | serviceAccount.create | bool | `true` |  |
 | serviceAccount.name | string | `""` |  |
 | serviceHeadless.annotations | object | `{}` |  |
